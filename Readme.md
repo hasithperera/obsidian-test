@@ -1,0 +1,2 @@
+# Obsidian default vault 
+
