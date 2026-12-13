@@ -1,0 +1,98 @@
+name: Build Marp slides
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "slides/**"
+      - "res/neobeam.css"
+			- "res/neobeam-neonbeam.css"
+      - ".github/workflows/build-slides.yml"
+
+  # Also allow the workflow to be started from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Marp CLI
+        run: npm install --global @marp-team/marp-cli
+
+      - name: Build slide PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p output
+          shopt -s nullglob
+
+          files=(slides/*.md)
+
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "No Markdown files found in slides/"
+            exit 1
+          fi
+
+          for file in "${files[@]}"; do
+            name="$(basename "$file" .md)"
+            echo "Building $file"
+
+            marp "$file" \
+              --pdf \
+              --html \
+              --allow-local-files \
+              --theme neobeam.css \
+              --output "output/$name.pdf"
+          done
+
+      - name: Upload PDFs
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: marp-slides-${{ github.sha }}
+          path: output/*.pdf
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Comment on issue
+        uses: actions/github-script@v7
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+          ISSUE_NUMBER: "1"
+        with:
+          script: |
+            const issueNumber = Number(process.env.ISSUE_NUMBER);
+            const shortSha = context.sha.slice(0, 7);
+
+            const body = [
+              "## Marp slides built",
+              "",
+              `Commit: ${context.sha}`,
+              `Branch: ${context.ref}`,
+              "",
+              `[Download the PDFs](${process.env.ARTIFACT_URL})`,
+              "",
+              `Built from commit \`${shortSha}\`. The artifact is retained for 30 days.`
+            ].join("\n");
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issueNumber,
+              body
+            });
