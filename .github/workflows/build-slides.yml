@@ -56,7 +56,7 @@ jobs:
               --pdf \
               --html \
               --allow-local-files \
-              --theme neobeam.css \
+              --theme "res/neobeam-neonbeam.css" \
               --output "output/$name.pdf"
           done
 
@@ -67,7 +67,7 @@ jobs:
           name: marp-slides-${{ github.sha }}
           path: output/*.pdf
           if-no-files-found: error
-          retention-days: 30
+          retention-days: 100
 
       - name: Comment on issue
         uses: actions/github-script@v7
@@ -87,7 +87,7 @@ jobs:
               "",
               `[Download the PDFs](${process.env.ARTIFACT_URL})`,
               "",
-              `Built from commit \`${shortSha}\`. The artifact is retained for 30 days.`
+              `Built from commit \`${shortSha}\`. The artifact is retained for 100 days.`
             ].join("\n");
 
             await github.rest.issues.createComment({
