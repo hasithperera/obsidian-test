@@ -5,10 +5,10 @@ on:
     branches:
       - main
     paths:
-      - "slides/**"
+      - "*.md"
       - "res/neobeam.css"
-			- "res/neobeam-neonbeam.css"
-			- ".github/workflows/build-slides.yml"
+      - "res/neobeam-neonbeam.css"
+      - ".github/workflows/build-slides.yml"
 
   # Also allow the workflow to be started from the Actions tab.
   workflow_dispatch:
