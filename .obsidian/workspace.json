@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "bd6736bf20bf74f1",
+        "id": "5294a7125bb50c8c",
         "type": "tabs",
         "children": [
           {
-            "id": "1eeed751e0a95b37",
+            "id": "64670de4fc543d3e",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -83,7 +83,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300
+    "width": 254.515625
   },
   "right": {
     "id": "3f6b25f70d2cecec",
@@ -161,7 +161,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Sample slides.md",
+                "file": "res/Template/Sample slides.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -200,12 +200,17 @@
       "marp-slides:Show Slide Preview": false
     }
   },
-  "active": "1eeed751e0a95b37",
+  "active": "e3041f60e40739b7",
   "lastOpenFiles": [
-    "Readme.md",
     "res/Template/Sample slides.md",
-    "res/themes/neonbeam-neonbeam.css",
-    "res/themes/neobeam.css",
+    "res/Template/Sample slides.html",
+    "res/Template/res/Pasted image 20261213122530.png",
+    "res/Template/res/Pasted image 20261213121754.png",
+    "res/Template/res",
+    "res/neobeam-neonbeam.css",
+    "Readme.md",
+    "res/neonbeam-neonbeam.css",
+    "res/neobeam.css",
     "res/Template",
     "out",
     "res/themes",

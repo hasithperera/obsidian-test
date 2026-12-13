@@ -1,10 +1,10 @@
 {
   "CHROME_PATH": "",
-  "ThemePath": "res\\themes",
-  "EnableHTML": false,
+  "ThemePath": "res",
+  "EnableHTML": true,
   "MathTypesettings": "mathjax",
   "HTMLExportMode": "bare",
-  "EXPORT_PATH": "out\\",
-  "EnableSyncPreview": true,
+  "EXPORT_PATH": "",
+  "EnableSyncPreview": false,
   "EnableMarkdownItPlugins": false
 }
