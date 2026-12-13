@@ -41,10 +41,10 @@ jobs:
           mkdir -p output
           shopt -s nullglob
 
-          files=(slides/*.md)
+          files=(*.md)
 
           if [ ${#files[@]} -eq 0 ]; then
-            echo "No Markdown files found in slides/"
+            echo "No Markdown files found in /"
             exit 1
           fi
 
